@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine Confession</title>
+  <style>
+    :root{
+      --bg:#0f1020;
+      --card:#11121e;
+      --accent:#ff6b8a;
+      --muted:#bdb7c7;
+      --glass: rgba(255,255,255,0.03);
+      font-size: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,138,0.06), transparent 6%),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(255,200,220,0.03), transparent 6%),
+                  var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+    }
+
+    .card{
+      width:100%;
+      max-width:720px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      padding:32px;
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap:24px;
+      align-items:center;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .heart-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      flex-direction:column;
+    }
+
+    .heart{
+      width:160px;
+      height:160px;
+      display:inline-grid;
+      place-items:center;
+      cursor:pointer;
+      transform-origin:center;
+      user-select:none;
+    }
+
+    .heart svg{
+      width:120px;
+      height:120px;
+      filter: drop-shadow(0 8px 16px rgba(255,107,138,0.14));
+      transition: transform 220ms ease, filter 220ms ease;
+    }
+
+    .heart:hover svg{
+      transform: translateY(-6px) scale(1.04);
+      filter: drop-shadow(0 12px 24px rgba(255,107,138,0.20));
+    }
+
+    .heart.pulse svg{
+      animation: pulse 800ms ease;
+    }
+
+    @keyframes pulse{
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .hint{
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    .content{
+      padding:1rem 0;
+      color:#fff;
+    }
+
+    .title{
+      font-size:1.6rem;
+      margin:0 0 8px 0;
+      letter-spacing:0.2px;
+      color: #ffeef3;
+    }
+
+    .message{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius:10px;
+      padding:18px;
+      color: #f7e8f0;
+      line-height:1.6;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.02);
+      font-size:1rem;
+      white-space:pre-wrap;
+    }
+
+    .footer{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width:720px){
+      .card{
+        grid-template-columns: 1fr;
+      }
+      .heart{ width:120px; height:120px; }
+      .heart svg{ width:96px; height:96px;}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="tit">
+    <div class="heart-wrap" aria-hidden="false">
+      <div class="heart" id="heartBtn" title="Klik hati ini">
+        <!-- simple heart SVG -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 21s-7-4.6-9.2-7.1C1.8 11.9 3.2 7.5 7.1 6.4 9 .85 12 3 12 3s3-2.15 4.9 3.4c3.9 1.1 5.3 5.5 4.3 7.5C19 16.4 12 21 12 21z"
+                fill="url(#g1)" stroke="rgba(255,255,255,0.08)" stroke-width="0.2"/>
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff94a9"/>
+              <stop offset="1" stop-color="#ff477a"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="hint">Click the heart!</div>
+    </div>
+
+    <section class="content" aria-labelledby="tit">
+      <h1 id="tit" class="title">Dear YAYA,</h1>
+
+      <div id="message" class="message" aria-live="polite">
+        <!-- default/hidden message -->
+        Klik hati untuk melihat pesan.
+      </div>
+
+      <div class="footer">With Love, <strong>Your Admirer</strong></div>
+    </section>
+  </main>
+
+  <script>
+    // Teks dari halaman sumber (paragraf digabung dan dibersihkan)
+    const confessionText = [
+      "HAI YAYA/ALYA, semangat ya belajarnya jangan malas malasan tau, biar TKAnya bisa AHAHAAHAHAHAHAA, padahal aku sendiri juga gak bisa matematika HEHEHEHEHEHEEHEH, tapi gapapa kalo aku gak bisa berarti kamu harus bisa soalnya aku mau joki nilai aja di kamu di pikir pikir pusing mending joki aja di kamu biar aku tinggal main game sambil ngopi XIXIXIXIXIXIXIXI btw kemarin belajar apa aja? emang nda cape apa belajar terus sekali kali bobo lah jangan belajar terus nanti bosen kalo belajar terus AHAHAHAHAHAAHAHA.",
+      "",
+      "oiya btw kamu suka mam apa? mam salad? mam hati aku? apa mam ayam goyeng? yang kayak upin ipin itu sama es coklat tok abah apa es ABCD uncel muthu? atau donat lobak merah? XIXIXIXIXXIXIXIXI apa coba malah bahas animasi random banget ya aku padahal aslinya mah pendiem kayak boboiboy ice dingin sampai kedinginan AHAHAHAHAAHAHA, btw yaya takut apa? kuntil anak? aku? apa mtk? kalo mtk si kayaknya iya deh emang dia monster gak bisa di takluk kan tiba tiba muncul padahal tak tau darimana aslinya rumus kayak galaxy aja tanpa batas, suda deh SEMANGAT YA TKA NYA JANGAN LUPA BELAJAR TERUS IM PROUND OF YOU.",
+      "",
+      "With Someone,",
+      "",
+      "Your Admirer"
+    ].join("\\n");
+
+    const heartBtn = document.getElementById('heartBtn');
+    const messageEl = document.getElementById('message');
+
+    let opened = false;
+
+    function revealConfession() {
+      if (opened) {
+        // jika sudah dibuka, beri sedikit animasi
+        heartBtn.classList.add('pulse');
+        setTimeout(()=> heartBtn.classList.remove('pulse'), 900);
+        return;
+      }
+      opened = true;
+      // animasi kecil
+      heartBtn.classList.add('pulse');
+
+      // tampilkan teks perlahan (ketik otomatis)
+      messageEl.textContent = "";
+      const text = confessionText;
+      let i = 0;
+      const speed = 18; // ms per karakter
+      function type() {
+        if (i < text.length) {
+          messageEl.textContent += text.charAt(i);
+          i++;
+          // scroll jika panjang
+          messageEl.scrollTop = messageEl.scrollHeight;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+
+    heartBtn.addEventListener('click', revealConfession);
+    heartBtn.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') revealConfession();
+    });
+
+    // improve accessibility: make heart focusable
+    heartBtn.setAttribute('tabindex', '0');
+    heartBtn.setAttribute('role', 'button');
+    heartBtn.setAttribute('aria-pressed', 'false');
+
+    // update aria state after reveal
+    heartBtn.addEventListener('click', () => {
+      heartBtn.setAttribute('aria-pressed', opened ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
